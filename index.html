@@ -4,85 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f1722">
+<meta name="theme-color" content="#070c12">
+<meta name="description" content="EasyFC füllt SBCs mit deinem Verein und Concepts aus. Direkt in Safari auf dem iPhone.">
+<meta property="og:title" content="EasyFC">
+<meta property="og:description" content="SBCs mit einem Tipp ausfüllen. So richtest du es auf dem iPhone ein.">
+<meta property="og:image" content="https://jarogoated.github.io/easyfc/vorschau.jpg">
 <title>EasyFC</title>
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-* { box-sizing:border-box }
-body { margin:0; min-height:100dvh; font:17px/1.45 -apple-system,"Segoe UI",sans-serif; color:#f4f6f8; background:linear-gradient(150deg,#22324a,#0b111a 70%) fixed #0b111a }
-main { max-width:440px; margin:auto; padding:calc(36px + env(safe-area-inset-top)) 22px 40px }
-header { text-align:center; margin-bottom:26px }
-header img { width:104px; height:104px }
-h1 { margin:12px 0 4px; font-size:32px }
-header p { margin:0; color:#b8c2ce }
-.main { display:block; padding:17px; border-radius:14px; text-align:center; font-weight:700; font-size:19px; text-decoration:none; color:#15110a; background:#ffc62f }
-.step a { display:inline-block; margin-top:10px; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; color:#ffc62f; border:1px solid #ffc62f }
-a:active { opacity:.7 }
-details { margin-top:26px; border:1px solid #33445c; border-radius:16px; background:#141f2ecc }
-summary { padding:15px 18px; font-weight:700; cursor:pointer }
-.step { padding:15px 18px; border-top:1px solid #33445c }
-.step h2 { margin:0 0 4px; font-size:17px }
-.step p,.step ol { margin:0; color:#c9d2dc }
-.step ol { padding-left:22px }
-.hint { margin-top:18px; padding:14px 16px; border-radius:12px; color:#15110a; background:#ffe59a }
-footer { margin-top:26px; font-size:13px; color:#a3afbd; text-align:center }
-[hidden] { display:none }
+@font-face { font-family:Jakarta; src:url(jakarta.woff2) format("woff2"); font-weight:500 800; font-display:swap }
+* { box-sizing:border-box; min-width:0 }
+html { color-scheme:dark; scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body { margin:0; background:#070c12; color:#fff; font:500 16px/1.5 Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif; overflow-x:clip }
+a { color:inherit; text-decoration:none }
+h1,h2,h3,p,ol { margin:0; padding:0 }
+:focus-visible { outline:3px solid #ffc62f; outline-offset:3px; border-radius:6px }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:52px; padding:0 26px; border:0; border-radius:7px; background:#fff; color:#0a0f15; font:700 17px/1 Jakarta,system-ui,sans-serif; letter-spacing:-.2px; cursor:pointer; transition:transform .15s,background .15s }
+.btn:hover { background:#ffe9a8 }
+.btn:active { transform:scale(.97) }
+.btn.glass { background:#ffffff24; color:#fff }
+.btn.glass:hover { background:#ffffff3b }
+.btn svg { width:15px; height:15px; fill:currentColor }
+
+#start { position:relative; height:calc(100svh - 64px); min-height:560px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between }
+#start picture,#start picture img { position:absolute; inset:0; width:100%; height:100% }
+#start picture img { object-fit:cover; object-position:50% 12%; animation:drift 26s ease-in-out infinite alternate }
+@keyframes drift { from { transform:scale(1) } to { transform:scale(1.07) translate(-1%,-1%) } }
+#start::after { content:""; position:absolute; inset:0; background:linear-gradient(#05090ecc,#05090e00 24%,#05090e00 42%,#05090ed9 76%,#070c12) }
+header,.title { position:relative; z-index:1; padding-inline:max(18px,env(safe-area-inset-left),calc(50vw - 640px)) }
+header { padding-top:calc(16px + env(safe-area-inset-top)) }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.3px }
+.brand img { width:34px; height:34px; border-radius:9px }
+nav { display:flex; gap:26px; margin-top:12px }
+nav a { padding:10px 0 9px; font-weight:700; font-size:16px; color:#ffffffb5; border-bottom:2px solid transparent }
+nav a:hover,nav a[aria-current] { color:#fff }
+nav a[aria-current] { border-color:#fff }
+.title { padding-bottom:26px }
+.tags { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:14px; font-weight:600 }
+.tags b { padding:3px 10px; border-radius:4px; background:#ffffff2e; font-weight:700 }
+h1 { margin:8px 0 6px; font-size:clamp(52px,9vw,84px); line-height:1; font-weight:800; letter-spacing:-.035em }
+.title p { max-width:34em; font-size:17px; color:#ffffffd9 }
+.act { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px }
+.warn { margin-bottom:14px; padding:13px 16px; border-radius:8px; background:#ffc62f; color:#181102; font-weight:600; max-width:30em }
+.warn[hidden] { display:none }
+
+section { padding:0 max(18px,env(safe-area-inset-left),calc(50vw - 640px)) }
+#setup { position:relative; z-index:2; border-top:1px solid #ffffff21; border-radius:16px 16px 0 0; background:#070c12 }
+.peek { display:flex; align-items:center; justify-content:space-between; height:64px; font-weight:800; font-size:20px; letter-spacing:-.4px }
+.peek i { width:44px; height:44px; display:grid; place-items:center; border-radius:7px; border:1px solid #ffffff2b; background:#ffffff14 }
+.peek svg { width:18px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
+.cols { display:grid; gap:26px; padding:14px 0 56px }
+.film { position:relative; width:min(100%,400px); margin:auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#101820 }
+.film video { display:block; width:100%; height:100%; object-fit:cover }
+.film button { position:absolute; inset:0; margin:auto; width:88px; height:88px; min-height:0; padding:0 0 0 6px; border-radius:50% }
+.film button svg { width:30px; height:30px }
+.film button[hidden] { display:none }
+.note { margin-top:12px; text-align:center; font-size:14px; color:#ffffff9e }
+.steps { list-style:none }
+.steps li { position:relative; padding:20px 0 20px 58px; border-top:1px solid #ffffff1f }
+.steps li:first-child { border-top:0; padding-top:4px }
+.steps li:first-child .n { top:4px }
+.n { position:absolute; left:0; top:20px; width:40px; height:40px; padding:0; border:0; border-radius:9px; background:#ffffff1f; color:#fff; font:800 19px/1 Jakarta,system-ui,sans-serif; cursor:pointer; transition:background .2s,color .2s }
+.n::after { content:""; position:absolute; inset:-3px }
+.on .n { background:#ffc62f; color:#181102 }
+h3 { font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.4px; padding-top:6px }
+.steps p,.steps ul { margin:6px 0 0; color:#ffffffc7; max-width:36em }
+.steps ul { padding-left:20px }
+.steps ul li { all:unset; display:list-item; margin-top:4px }
+.steps strong,.help strong { color:#fff; font-weight:700 }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
+.row .btn { min-height:46px; padding:0 18px; font-size:16px }
+
+#hilfe { background:#0d151e; padding-block:44px 48px }
+h2 { font-size:34px; line-height:1.1; font-weight:800; letter-spacing:-.03em; margin-bottom:14px }
+details { border-top:1px solid #ffffff1f }
+summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:60px; font-weight:700; font-size:18px; cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; flex:none; width:9px; height:9px; margin-right:5px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-3px,-3px); transition:transform .2s }
+details[open] summary::after { transform:rotate(225deg) translate(-3px,-3px) }
+.help { padding:0 0 20px; color:#ffffffc7; max-width:44em }
+footer { padding:26px max(18px,calc(50vw - 640px)) calc(30px + env(safe-area-inset-bottom)); font-size:14px; color:#ffffff9e }
+footer a { display:inline-block; padding:10px 0; font-weight:700; color:#fff }
+
+@media (min-width:860px) {
+  #start picture img { object-position:60% 40% }
+  #start::after { background:linear-gradient(90deg,#05090ee0,#05090e80 34%,#05090e00 62%),linear-gradient(#05090ea8,#05090e00 22%,#05090e00 70%,#070c12) }
+  header { display:flex; align-items:center; gap:46px }
+  nav { margin:0 }
+  .title { padding-bottom:44px }
+  .cols { grid-template-columns:380px minmax(0,1fr); gap:72px; align-items:start; padding:26px 0 80px }
+  .film { width:100% }
+  .side { position:sticky; top:24px }
+  .steps li { padding-block:26px }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } #start picture img { animation:none } }
 </style>
 </head>
 <body>
-<main>
+<div id="start">
+  <picture><source media="(min-width:860px)" srcset="quer.webp"><img src="hoch.webp" alt="Fußballfeld mit einem Team aus Spielerkarten" fetchpriority="high"></picture>
   <header>
-    <img src="logo.svg" alt="">
-    <h1>EasyFC</h1>
-    <p>SBCs mit deinem Verein und Concepts ausfüllen</p>
+    <div class="brand"><img src="logo.svg" alt="">EasyFC</div>
+    <nav aria-label="Seite"><a href="#start" aria-current="true">Start</a><a href="#setup">Einrichten</a><a href="#hilfe">Hilfe</a></nav>
   </header>
-  <a class="main" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/">Web App starten</a>
-  <p class="hint" id="browser" hidden>Bitte öffne diese Seite in <strong>Safari</strong>. Nur dort läuft EasyFC auf dem iPhone.</p>
-  <p class="hint" id="alone" hidden>So läuft EasyFC nicht. Lösche das Symbol, öffne die Seite in Safari und lege es neu an. Schalte dabei <strong>„Als Web-App öffnen“</strong> aus.</p>
-  <details id="setup" open>
-    <summary>Einmal einrichten</summary>
-    <div class="step">
-      <h2>1. Userscripts laden</h2>
-      <p>Kostenlose App. Nach dem Laden einmal öffnen, dann hierher zurück.</p>
-      <a href="https://apps.apple.com/app/id1463298887">Im App Store öffnen</a>
+  <div class="title">
+    <p class="warn" id="browser" hidden>Öffne diese Seite bitte in Safari. Nur dort läuft EasyFC auf dem iPhone.</p>
+    <p class="warn" id="alone" hidden>So läuft EasyFC nicht. Lösche das Symbol, öffne die Seite in Safari und lege es neu an. Schalte dabei „Als Web-App öffnen“ aus.</p>
+    <div class="tags"><b>iPhone</b><span>Safari</span><span>Kostenlos</span></div>
+    <h1>EasyFC</h1>
+    <p>Füllt deine SBCs mit einem Tipp aus, mit deinem Verein und Concepts.</p>
+    <div class="act">
+      <a class="btn" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg>Web App starten</a>
+      <a class="btn glass" href="#setup" id="watch">Video ansehen</a>
     </div>
-    <div class="step">
-      <h2>2. In Safari erlauben</h2>
-      <ol>
-        <li>In der Adressleiste links auf das kleine Symbol oder „AA“ tippen.</li>
-        <li><strong>Erweiterungen verwalten</strong> wählen und <strong>Userscripts</strong> einschalten.</li>
-        <li>Im selben Menü <strong>Userscripts</strong> antippen und <strong>immer erlauben</strong>, wenn Safari fragt.</li>
-      </ol>
+  </div>
+</div>
+
+<section id="setup" aria-labelledby="st">
+  <a class="peek" href="#setup"><span id="st">Einrichten in 4 Schritten</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></i></a>
+  <div class="cols">
+    <div class="side">
+      <div class="film">
+        <video id="film" src="anleitung.mp4" poster="poster.jpg" playsinline muted preload="metadata" aria-label="Erklärvideo ohne Ton: EasyFC auf dem iPhone einrichten"></video>
+        <button class="btn" id="play" aria-label="Video abspielen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg></button>
+      </div>
+      <p class="note">Etwa eine Minute, ohne Ton. Je nach iOS sieht es etwas anders aus.</p>
     </div>
-    <div class="step">
-      <h2>3. EasyFC installieren</h2>
-      <p>Es erscheint eine Seite voller Code, das ist richtig. Öffne dort wieder das Menü in der Adressleiste, tippe auf <strong>Userscripts</strong> und bestätige die Installation.</p>
-      <a href="EasyFC.user.js">EasyFC installieren</a>
-    </div>
-    <div class="step">
-      <h2>4. Auf den Home-Bildschirm</h2>
-      <p>Hier auf <strong>Teilen</strong> tippen, dann <strong>Zum Home-Bildschirm</strong>. Steht dort „Als Web-App öffnen“, schalte es aus.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Kein Auto-Complete-Knopf?</summary>
-    <div class="step"><ol>
-      <li>Öffne eine SBC. Der Knopf erscheint erst dort.</li>
-      <li>Tippe im Menü der Adressleiste auf Userscripts. Dort muss EasyFC stehen und eingeschaltet sein. Fragt Safari nach ea.com, erlaube es.</li>
-      <li>Lade die Seite neu.</li>
-    </ol></div>
-  </details>
-  <footer>Kaufen und Submit machst du immer selbst. EasyFC gehört nicht zu EA. EA erlaubt solche Zusätze nicht offiziell, ein Risiko für den Account bleibt.</footer>
-</main>
+    <ol class="steps" id="steps">
+      <li><button class="n" aria-label="Schritt 1 im Video zeigen">1</button><h3>Userscripts laden</h3>
+        <p>Eine kostenlose App. Öffne sie nach dem Laden einmal und komm dann hierher zurück.</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id1463298887">Im App Store öffnen</a></div></li>
+      <li><button class="n" aria-label="Schritt 2 im Video zeigen">2</button><h3>In Safari einschalten</h3>
+        <ul><li>Tippe links in der Adressleiste auf das kleine Symbol oder „AA“.</li><li>Wähle <strong>Erweiterungen verwalten</strong> und schalte <strong>Userscripts</strong> ein.</li></ul></li>
+      <li><button class="n" aria-label="Schritt 3 im Video zeigen">3</button><h3>EasyFC installieren</h3>
+        <ul><li>Es öffnet sich eine Seite voller Code. Das ist richtig so.</li><li>Tippe wieder auf das Symbol, dann auf <strong>Userscripts</strong> und <strong>Immer erlauben</strong>.</li><li>Bestätige mit <strong>Install</strong>.</li></ul>
+        <div class="row"><a class="btn" href="EasyFC.user.js">EasyFC installieren</a></div></li>
+      <li><button class="n" aria-label="Schritt 4 im Video zeigen">4</button><h3>Web App starten</h3>
+        <ul><li>Melde dich bei EA an.</li><li>Nur beim ersten Mal: Symbol, <strong>Userscripts</strong>, <strong>Immer erlauben</strong>, dann die Seite neu laden.</li><li>Öffne eine SBC und tippe auf <strong>Auto Complete</strong>.</li></ul>
+        <div class="row"><a class="btn" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/">Web App starten</a></div></li>
+      <li><button class="n" aria-label="Home-Bildschirm im Video zeigen">+</button><h3>Auf den Home-Bildschirm</h3>
+        <p>Tippe auf dieser Seite auf <strong>Teilen</strong> und dann auf <strong>Zum Home-Bildschirm</strong>. Steht dort „Als Web-App öffnen“, schalte es aus, sonst läuft EasyFC nicht.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="hilfe">
+  <h2>Hilfe</h2>
+  <details><summary>Der Knopf „Auto Complete“ fehlt</summary><p class="help">Er erscheint erst, wenn eine SBC offen ist. Tippe sonst auf das Symbol in der Adressleiste und auf <strong>Userscripts</strong>: Dort muss EasyFC stehen und eingeschaltet sein. Lade die Seite danach neu.</p></details>
+  <details><summary>Es lädt sehr lange</summary><p class="help">Beim ersten Mal liest EasyFC deinen ganzen Verein. Das dauert etwa 20 Sekunden, bei großen Vereinen länger. Danach geht es viel schneller.</p></details>
+  <details><summary>Neue Version installieren</summary><p class="help">Tippe oben bei Schritt 3 noch einmal auf <strong>EasyFC installieren</strong> und bestätige.</p></details>
+  <details><summary>Ist das sicher?</summary><p class="help">Dein Passwort gibst du nur bei EA ein, EasyFC liest es nicht. Deine Vereinsdaten bleiben auf deinem iPhone. EA erlaubt solche Zusätze aber nicht offiziell, ein Risiko für den Account bleibt.</p></details>
+</section>
+<footer>Kaufen und Submit machst du immer selbst. EasyFC gehört nicht zu EA.<br><a href="https://github.com/jarogoated/easyfc">Code auf GitHub</a></footer>
+
 <script>
-const setup = document.getElementById('setup');
-try {
-  if (localStorage.getItem('easyfc-setup') === 'zu') setup.open = false;
-  setup.addEventListener('toggle', () => { try { localStorage.setItem('easyfc-setup', setup.open ? 'auf' : 'zu'); } catch {} });
-} catch {}
-document.getElementById('alone').hidden = navigator.standalone !== true;
-document.getElementById('browser').hidden = !/iPhone/.test(navigator.userAgent) || !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(navigator.userAgent);
+{
+  const $ = id => document.getElementById(id), film = $('film'), play = $('play');
+  const marks = [3.2, 12.05, 21.05, 33.5, 50.95], steps = [...$('steps').children];
+  const show = t => { const now = marks.findLastIndex(m => t >= m - .05); steps.forEach((s, i) => s.classList.toggle('on', i === now)); };
+  const run = () => film.play().catch(() => {});
+  play.onclick = run;
+  film.onclick = () => { if (!film.controls) run(); };
+  film.onplay = () => { play.hidden = true; film.controls = true; };
+  film.onended = () => { film.controls = false; play.hidden = false; };
+  film.ontimeupdate = () => show(film.currentTime);
+  steps.forEach((s, i) => { s.querySelector('.n').onclick = () => {
+    film.currentTime = marks[i] + .02;
+    show(marks[i]);
+    if (innerWidth < 860) film.scrollIntoView({block: 'center'});
+    run();
+  }; });
+  $('watch').onclick = run;
+  const agent = navigator.userAgent;
+  $('alone').hidden = navigator.standalone !== true;
+  $('browser').hidden = !/iPhone/.test(agent) || !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(agent);
+}
 </script>
 </body>
 </html>
