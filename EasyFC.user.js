@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EasyFC
 // @namespace    easyfc
-// @version      1.9.1
+// @version      1.9.2
 // @description  Fill SBCs with your club and Concepts. You buy and submit yourself.
 // @match        https://www.ea.com/ea-sports-fc/ultimate-team/web-app*
 // @match        https://www.ea.com/*/ea-sports-fc/ultimate-team/web-app*
@@ -18,7 +18,7 @@
 'use strict';
 // On its own website EasyFC only says which version is installed, so that the update note can go away.
 if (location.hostname === 'jarogoated.github.io') {
-  document.documentElement.dataset.easyfc = '1.9.1';
+  document.documentElement.dataset.easyfc = '1.9.2';
   document.dispatchEvent(new Event('easyfc'));
   return;
 }
