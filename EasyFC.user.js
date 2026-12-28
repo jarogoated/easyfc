@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EasyFC
 // @namespace    easyfc
-// @version      1.7.0
+// @version      1.8.0
 // @description  SBCs planen und mit Verein und Concepts ausfüllen. Kaufen und Submit machst du selbst.
 // @match        https://www.ea.com/ea-sports-fc/ultimate-team/web-app*
 // @match        https://www.ea.com/*/ea-sports-fc/ultimate-team/web-app*
@@ -18,7 +18,7 @@
 'use strict';
 // On its own website EasyFC only says which version is installed, so that the update note can go away.
 if (location.hostname === 'jarogoated.github.io') {
-  document.documentElement.dataset.easyfc = '1.7.0';
+  document.documentElement.dataset.easyfc = '1.8.0';
   document.dispatchEvent(new Event('easyfc'));
   return;
 }
@@ -786,7 +786,11 @@ globalThis.EasyStore = (() => {
       return result;
     };
     page.eOpenPack = function (...args) {
-      if (!this.isOpeningPack) this.efcQuick = quick;
+      if (!this.isOpeningPack) {
+        this.efcQuick = quick;
+        this.efcOwn = args[1] === UTStorePackDetailsView.Event.OPEN;
+        this.efcOpened = 0;
+      }
       const result = eOpenPack.apply(this, args);
       if (quick && this.isOpeningPack) attempt(() => busy(this));
       return result;
@@ -810,6 +814,8 @@ globalThis.EasyStore = (() => {
       attempt(() => services.Notification.queue(['Räum erst diese Karten weg, dann geht das nächste Pack auf.', 0]));
     };
     page.presentViewController = function (next, ...rest) {
+      // The list of packs still contains the one that has just been opened.
+      if (next instanceof UTPackAnimationViewController) this.efcOpened = this.efcOwn ? 1 : 0;
       if (!this.efcQuick || !(next instanceof UTPackAnimationViewController) || typeof next.callback !== 'function') return presentViewController.call(this, next, ...rest);
       this.efcQuick = false;
       // Go straight to what the Web App does after its animation. Nothing is on screen that would need closing.
@@ -853,6 +859,16 @@ globalThis.EasyStore = (() => {
       });
       return result;
     };
+    // The last card is gone: back to the packs, if the player came from there and has packs left.
+    const {renderView} = page;
+    if (typeof renderView === 'function') page.renderView = function (...args) {
+      const result = renderView.apply(this, args);
+      attempt(() => {
+        if (this.viewmodel.length > 0) this.efcHad = true;
+        if (this.efcHad) setTimeout(() => attempt(() => backToPacks(this)), 350);
+      });
+      return result;
+    };
     if (typeof updateUntradeableDuplicateSectionOptions !== 'function' || typeof confirmStoreUntradeablesTapped !== 'function') return;
     // The same for untradeable duplicates and the SBC storage, with the Web App's own question.
     page.updateUntradeableDuplicateSectionOptions = function (...args) {
@@ -878,6 +894,16 @@ globalThis.EasyStore = (() => {
       });
       return result;
     };
+  }
+  function backToPacks(list) {
+    if (list.viewmodel.length > 0) return;
+    const nav = navigation(), pages = nav.childViewControllers, top = pages.at(-1), store = pages.at(-2);
+    // On a PC the list sits inside a page with two halves.
+    const shown = top === list || typeof UTUnassignedItemsSplitViewController === 'function' && top instanceof UTUnassignedItemsSplitViewController;
+    if (!shown || !(store instanceof UTStoreViewController) || store.viewmodel.myPacks.length <= (store.efcOpened || 0)) return;
+    list.efcHad = false;
+    absorbTaps();
+    nav.popViewController(true);
   }
   // Selling: a button below the prices that fills in the cheapest offer. Listing stays the player's own tap.
   function hookListing() {
