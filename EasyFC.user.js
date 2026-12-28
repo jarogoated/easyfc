@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         EasyFC
 // @namespace    easyfc
-// @version      1.9.3
+// @version      1.9.4
 // @description  Fill SBCs with your club and Concepts. You buy and submit yourself.
 // @match        https://www.ea.com/ea-sports-fc/ultimate-team/web-app*
 // @match        https://www.ea.com/*/ea-sports-fc/ultimate-team/web-app*
+// @match        https://easyfc.byjoris.de/*
 // @match        https://jarogoated.github.io/easyfc/*
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzEyMTYxYyIvPjxnIGZpbGw9IiNmZmM2MmYiIHN0cm9rZT0iI2ZmYzYyZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAgMCkgc2tld1goLTYuNykiPjxwYXRoIGQ9Ik04MCAxMzBIMjIyVjE4NkgxNDBWMjI4SDI2OEwyMzEgMjg0SDE0MFYzMjZIMjAyVjM4Mkg4MFoiLz48cGF0aCBkPSJNMjU4IDEzMEg0MzJWMTg0TDMzOCAzMjZINDMyVjM4MkgyMzhWMzI4TDMzMiAxODZIMjU4WiIvPjwvZz48L3N2Zz4=
 // @run-at       document-end
@@ -17,8 +18,8 @@
 (() => {
 'use strict';
 // On its own website EasyFC only says which version is installed, so that the update note can go away.
-if (location.hostname === 'jarogoated.github.io') {
-  document.documentElement.dataset.easyfc = '1.9.3';
+if (['easyfc.byjoris.de', 'jarogoated.github.io'].includes(location.hostname)) {
+  document.documentElement.dataset.easyfc = '1.9.4';
   document.dispatchEvent(new Event('easyfc'));
   return;
 }

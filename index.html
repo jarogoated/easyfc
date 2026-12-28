@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="1.9.3">
+<html lang="en" data-version="1.9.4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
 <meta name="description" content="Easy SBCs. Free for iPhone and PC.">
 <meta property="og:title" content="EasyFC">
 <meta property="og:description" content="Easy SBCs. Free for iPhone and PC.">
-<meta property="og:image" content="https://jarogoated.github.io/easyfc/vorschau.jpg">
+<meta property="og:image" content="https://easyfc.byjoris.de/vorschau.jpg">
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -205,14 +205,14 @@ details p { padding-bottom:16px; color:#d2d2d2 }
   const card = cut('72px auto auto 194px;--w:46px;--h:42px;--r:21px', `<div class="ext"><img src="logo.svg" alt=""><div>EasyFC<small>Fill SBCs with your club</small></div><em>${reload}<span class="sw"></span></em></div>`, 'pc tall');
   const web = ['Open the Web App', EA], pages = {
     'get-1': {title: 'Get the Userscripts app', say: 'It is free. EasyFC needs it to run. Open the app once, then come back here.', pics: [['', store]], main: ['Open App Store', 'https://apps.apple.com/app/id1463298887'], next: 'I have it'},
-    'get-2': {title: 'Turn it on', say: 'Do this here in Safari, on this page.', pics: [icon('jarogoated.github.io'),
+    'get-2': {title: 'Turn it on', say: 'Do this here in Safari, on this page.', pics: [icon(location.hostname),
       ['Tap Manage Extensions', cut('8px', '<div class="list"><div></div><div><span class="ic g">+</span>Manage Extensions</div><div></div></div>')],
       ['Turn on Userscripts, then tap Done', cut('10px 20px 10px auto;--w:68px;--r:26px', `<div class="list"><div></div><div>${us}Userscripts<span class="sw"></span></div><div></div></div>`)]], next: 'It is on'},
-    'get-3': {title: 'Install EasyFC', say: 'A page full of code opens. That is right.', pics: [icon('jarogoated.github.io'), choose,
+    'get-3': {title: 'Install EasyFC', say: 'A page full of code opens. That is right.', pics: [icon(location.hostname), choose,
       ['Tap Install', cut('7px 8px 7px calc(50% - 1px)', '<div class="pair"><b>Cancel</b><b>Install</b></div>')]], note: 'If asked, tap Always Allow. Then come back.', main: ['Open install page', 'EasyFC.user.js'], next: 'I installed it'},
     'get-4': {title: 'Open the Web App', say: 'Log in to EA. Then, only the first time:', pics: [icon('ea.com'), choose,
       ['Tap Always Allow', cut('7px 8px', '<span class="blue">Always Allow</span>')]], note: 'Reload the page. Open an SBC and tap Auto Complete.', main: web},
-    'update': {title: 'Update EasyFC', say: 'A page full of code opens. That is right.', pics: [icon('jarogoated.github.io'), choose,
+    'update': {title: 'Update EasyFC', say: 'A page full of code opens. That is right.', pics: [icon(location.hostname), choose,
       ['Tap this bar, then tap Install', cut('7px 8px', '<span class="blue">Userscript Installed: Tap to re-install</span>')]], note: 'Then come back here.', main: ['Open update page', 'EasyFC.user.js'], next: 'I did it'},
     'pc-1': {title: 'Download EasyFC', say: 'You need Google Chrome on a computer.', pics: [['Download the file', ''], unzip], note: 'Keep the new folder. Chrome needs it every time.', main: ['Download EasyFC', 'EasyFC.zip'], next: 'I extracted it'},
     'pc-2': {title: 'Open the Chrome extensions', say: '', pics: [address,
@@ -265,6 +265,9 @@ details p { padding-bottom:16px; color:#d2d2d2 }
     $('other').textContent = pc ? 'Do these steps on your computer. Open this page there.' : phone ? 'Please open this page in Safari. EasyFC does not work in this browser.' : 'Do these steps on your iPhone. Open this page there in Safari.';
     $('count').textContent = step ? `Step ${step} of 4` : 'Version ' + newest;
     $('track').innerHTML = step ? [1, 2, 3, 4].map(n => `<i class="${n <= step ? 'on' : ''}"></i>`).join('') : '';
+    // The browser may keep an old copy of the file for hours, so get the newest one now.
+    const file = [page.main?.[1]].find(f => /^EasyFC\./.test(f || ''));
+    if (file) fetch(file, {cache: 'reload'}).catch(() => {});
     $('head').textContent = page.title;
     $('say').textContent = page.say;
     $('pics').innerHTML = page.ok ? `<li class="ok"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46" fill="#34c759"/><path d="M27 48l13 13 26-29" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>${page.ok}</li>` :
