@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-version="1.7.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,6 +50,17 @@ h1 { margin:8px 0 6px; font-size:clamp(52px,9vw,84px); line-height:1; font-weigh
 .warn { margin-bottom:14px; padding:13px 16px; border-radius:8px; background:#ffc62f; color:#181102; font-weight:600; max-width:30em }
 .warn[hidden] { display:none }
 
+#update { padding:calc(22px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) 24px; background:#ffc62f; color:#181102 }
+#update[hidden] { display:none }
+#update h2 { margin:0; font-size:46px; line-height:1; letter-spacing:-.04em }
+#update p { margin-top:8px; font-weight:600 }
+#update ol { margin:18px 0 0; list-style:none; counter-reset:s }
+#update li { counter-increment:s; position:relative; padding:0 0 12px 40px; font-weight:600 }
+#update li::before { content:counter(s); position:absolute; left:0; top:-1px; width:27px; height:27px; border-radius:7px; display:grid; place-items:center; background:#181102; color:#ffc62f; font-weight:800; font-size:15px }
+#update .btn { width:100%; margin-top:16px; background:#181102; color:#fff }
+#update .small { display:flex; flex-wrap:wrap; gap:0 22px; margin-top:4px }
+#update .small button { min-height:44px; padding:0; border:0; background:none; color:#181102; font:700 15px/1.2 Jakarta,system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+#update :focus-visible { outline-color:#181102 }
 section { padding:0 max(18px,env(safe-area-inset-left),calc(50vw - 640px)) }
 #setup { position:relative; z-index:2; border-top:1px solid #ffffff21; border-radius:16px 16px 0 0; background:#070c12 }
 .peek { display:flex; align-items:center; justify-content:space-between; height:64px; font-weight:800; font-size:20px; letter-spacing:-.4px }
@@ -110,6 +121,18 @@ footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:
 </style>
 </head>
 <body>
+<aside id="update" aria-labelledby="ut" hidden>
+  <h2 id="ut">New Update</h2>
+  <p>EasyFC <span id="newest"></span> ist da. Neu: „Send to SBC Storage“, und Quick Open hängt beim schnellen Tippen nicht mehr.</p>
+  <a class="btn" id="install" href="EasyFC.user.js">Install</a>
+  <ol>
+    <li>Tippe auf Install. Es öffnet sich eine Seite voller Code, das ist richtig so.</li>
+    <li>Tippe in der Adressleiste auf das kleine Symbol und dann auf Userscripts.</li>
+    <li>Tippe oben auf „Tap to re-install“ und bestätige unten mit „Install“.</li>
+    <li>Geh hierher zurück. Dieser Hinweis ist dann weg.</li>
+  </ol>
+  <div class="small"><button type="button" id="done">Schon installiert</button><button type="button" id="first">Zum ersten Mal hier?</button></div>
+</aside>
 <div id="start">
   <picture><source media="(min-width:860px)" srcset="quer.webp"><img src="hoch.webp" alt="Fußballfeld mit einem Team aus Spielerkarten" fetchpriority="high"></picture>
   <header>
@@ -161,10 +184,10 @@ footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:
   <h2>Hilfe</h2>
   <details><summary>Der Knopf „Auto Complete“ fehlt</summary><p class="help">Er erscheint erst, wenn eine SBC offen ist. Tippe sonst auf das Symbol in der Adressleiste und auf <strong>Userscripts</strong>: Dort muss EasyFC stehen und eingeschaltet sein. Lade die Seite danach neu.</p></details>
   <details><summary>Es lädt sehr lange</summary><p class="help">Beim ersten Mal liest EasyFC deinen ganzen Verein. Das dauert etwa 20 Sekunden, bei großen Vereinen länger. Danach geht es viel schneller.</p></details>
-  <details><summary>Packs schneller öffnen</summary><p class="help">Unter <strong>My Packs</strong> liegen gleiche Packs auf einem Stapel, die Zahl am Bild zeigt, wie viele es sind. <strong>Quick Open</strong> öffnet ein Pack ohne Animation, <strong>Open</strong> mit. Räum die Karten danach weg, erst dann lässt EA dich das nächste öffnen.</p></details>
-  <details><summary>Karten wegräumen und verkaufen</summary><p class="help"><strong>Send to Club</strong> schickt unter Unassigned alle Karten in deinen Verein, Duplikate bleiben liegen. <strong>Set to Cheapest</strong> steht unter „List for Transfer“ und setzt den Preis auf das günstigste Angebot am Markt. Auf den Markt stellst du die Karte selbst.</p></details>
+  <details><summary>Packs schneller öffnen</summary><p class="help">Unter <strong>My Packs</strong> liegen gleiche Packs auf einem Stapel, die Zahl am Bild zeigt, wie viele es sind. <strong>Quick Open</strong> öffnet ein Pack ohne Animation, <strong>Open</strong> mit. Räum die Karten danach weg, erst dann lässt EA dich das nächste öffnen. Liegen noch welche da, bringt dich Quick Open direkt hin.</p></details>
+  <details><summary>Karten wegräumen und verkaufen</summary><p class="help"><strong>Send to Club</strong> schickt unter Unassigned alle Karten in deinen Verein, Duplikate bleiben liegen. <strong>Send to SBC Storage</strong> räumt die Duplikate weg, die du nicht verkaufen kannst. <strong>Set to Cheapest</strong> steht unter „List for Transfer“ und setzt den Preis auf das günstigste Angebot am Markt. Auf den Markt stellst du die Karte selbst.</p></details>
   <details><summary>Alles ist zu klein</summary><p class="help">Öffne in einer SBC <strong>Auto Complete</strong> und dann <strong>Mehr Optionen</strong>. Ganz unten kannst du die kompakte Ansicht ausschalten.</p></details>
-  <details><summary>Neue Version installieren</summary><p class="help">Tippe oben bei Schritt 3 noch einmal auf <strong>EasyFC installieren</strong> und bestätige.</p></details>
+  <details><summary>Neue Version installieren</summary><p class="help">Gibt es ein Update, steht es ganz oben auf dieser Seite, mit allen Schritten. Hast du es installiert, verschwindet der Hinweis. Lade danach die Web App neu.</p></details>
   <details><summary>Ist das sicher?</summary><p class="help">Dein Passwort gibst du nur bei EA ein, EasyFC liest es nicht. Deine Vereinsdaten bleiben auf deinem iPhone. EA erlaubt solche Zusätze aber nicht offiziell, ein Risiko für den Account bleibt.</p></details>
 </section>
 <footer>Kaufen und Submit machst du immer selbst. EasyFC gehört nicht zu EA. Marken gehören ihren Inhabern.<br><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/jarogoated/easyfc">Code auf GitHub</a></footer>
@@ -187,9 +210,25 @@ footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:
     run();
   }; });
   $('watch').onclick = run;
+  // Update note: EasyFC itself reports its version on this page. Without a report the browser's own note counts.
+  const root = document.documentElement, newest = root.dataset.version, phone = /iPhone|iPod/.test(navigator.userAgent);
+  const memory = {get: () => { try { return localStorage.getItem('easyfc'); } catch { return null; } }, set: v => { try { localStorage.setItem('easyfc', v); } catch {} }};
+  const older = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number), i = y.findIndex((n, k) => n !== (x[k] || 0)); return i >= 0 && (x[i] || 0) < y[i]; };
+  const check = () => {
+    if (root.dataset.easyfc) memory.set(root.dataset.easyfc);
+    const have = root.dataset.easyfc || memory.get();
+    $('update').hidden = !phone || navigator.standalone === true || !$('browser').hidden || !!have && !older(have, newest);
+  };
+  $('newest').textContent = newest;
+  $('done').onclick = () => { memory.set(newest); delete root.dataset.easyfc; check(); };
+  $('first').onclick = () => { memory.set(newest); delete root.dataset.easyfc; check(); $('setup').scrollIntoView(); };
+  document.addEventListener('easyfc', check);
+  // Coming back from the installation, the page has to load anew so that the new version can report.
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   const agent = navigator.userAgent;
   $('alone').hidden = navigator.standalone !== true;
   $('browser').hidden = !/iPhone/.test(agent) || !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(agent);
+  check();
 }
 </script>
 </body>
