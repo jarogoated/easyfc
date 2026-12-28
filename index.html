@@ -88,6 +88,13 @@ details[open] summary::after { transform:rotate(225deg) translate(-3px,-3px) }
 footer { padding:26px max(18px,calc(50vw - 640px)) calc(30px + env(safe-area-inset-bottom)); font-size:14px; color:#ffffff9e }
 footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:700; color:#fff }
 
+@media (max-width:859px) {
+  #start picture { bottom:22%; height:auto }
+  #start::after { background:linear-gradient(#05090ef2,#05090eb0 15%,#05090e00 27%,#05090e00 34%,#070c12e6 62%,#070c12 78%) }
+  .title { padding-bottom:22px }
+  .act { gap:8px; margin-top:16px }
+  .act .btn { flex:1 1 auto; padding:0 14px; font-size:16px; white-space:nowrap }
+}
 @media (min-width:860px) {
   #start picture img { object-position:60% 40% }
   #start::after { background:linear-gradient(90deg,#05090ee0,#05090e80 34%,#05090e00 62%),linear-gradient(#05090ea8,#05090e00 22%,#05090e00 70%,#070c12) }
@@ -114,7 +121,7 @@ footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:
     <p class="warn" id="alone" hidden>So läuft EasyFC nicht. Lösche das Symbol, öffne die Seite in Safari und lege es neu an. Schalte dabei „Als Web-App öffnen“ aus.</p>
     <div class="tags"><b>iPhone</b><span>Safari</span><span>Kostenlos</span></div>
     <h1>EasyFC</h1>
-    <p>Füllt deine SBCs mit einem Tipp aus, mit deinem Verein und Concepts.</p>
+    <p>SBCs mit einem Tipp ausfüllen. Packs ohne Animation öffnen.</p>
     <div class="act">
       <a class="btn" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg>Web App starten</a>
       <a class="btn glass" href="#setup" id="watch">Video ansehen</a>
@@ -154,6 +161,7 @@ footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:
   <h2>Hilfe</h2>
   <details><summary>Der Knopf „Auto Complete“ fehlt</summary><p class="help">Er erscheint erst, wenn eine SBC offen ist. Tippe sonst auf das Symbol in der Adressleiste und auf <strong>Userscripts</strong>: Dort muss EasyFC stehen und eingeschaltet sein. Lade die Seite danach neu.</p></details>
   <details><summary>Es lädt sehr lange</summary><p class="help">Beim ersten Mal liest EasyFC deinen ganzen Verein. Das dauert etwa 20 Sekunden, bei großen Vereinen länger. Danach geht es viel schneller.</p></details>
+  <details><summary>Packs schneller öffnen</summary><p class="help">Unter <strong>My Packs</strong> liegen gleiche Packs auf einem Stapel, die Zahl am Bild zeigt, wie viele es sind. <strong>Quick Open</strong> öffnet ein Pack ohne Animation, <strong>Open</strong> mit. Räum die Karten danach weg, erst dann lässt EA dich das nächste öffnen.</p></details>
   <details><summary>Neue Version installieren</summary><p class="help">Tippe oben bei Schritt 3 noch einmal auf <strong>EasyFC installieren</strong> und bestätige.</p></details>
   <details><summary>Ist das sicher?</summary><p class="help">Dein Passwort gibst du nur bei EA ein, EasyFC liest es nicht. Deine Vereinsdaten bleiben auf deinem iPhone. EA erlaubt solche Zusätze aber nicht offiziell, ein Risiko für den Account bleibt.</p></details>
 </section>
