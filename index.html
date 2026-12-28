@@ -1,234 +1,286 @@
 <!doctype html>
-<html lang="de" data-version="1.8.0">
+<html lang="en" data-version="1.9.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070c12">
-<meta name="description" content="EasyFC füllt SBCs mit deinem Verein und Concepts aus. Direkt in Safari auf dem iPhone.">
-<meta property="og:title" content="EasyFC">
-<meta property="og:description" content="SBCs mit einem Tipp ausfüllen. So richtest du es auf dem iPhone ein.">
-<meta property="og:image" content="https://jarogoated.github.io/easyfc/vorschau.jpg">
+<meta name="theme-color" content="#0b0d10">
 <title>EasyFC</title>
+<meta name="description" content="Fill SBCs in one tap. Free for iPhone.">
+<meta property="og:title" content="EasyFC">
+<meta property="og:description" content="Fill SBCs in one tap. Free for iPhone.">
+<meta property="og:image" content="https://jarogoated.github.io/easyfc/vorschau.jpg">
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family:Jakarta; src:url(jakarta.woff2) format("woff2"); font-weight:500 800; font-display:swap }
+:root { --bg:#0b0d10; --box:#171b21; --line:#ffffff1a; --dim:#a7afb9; --gold:#ffc62f }
 * { box-sizing:border-box; min-width:0 }
-html { color-scheme:dark; scroll-behavior:smooth; -webkit-text-size-adjust:100% }
-body { margin:0; background:#070c12; color:#fff; font:500 16px/1.5 Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif; overflow-x:clip }
-a { color:inherit; text-decoration:none }
-h1,h2,h3,p,ol { margin:0; padding:0 }
-:focus-visible { outline:3px solid #ffc62f; outline-offset:3px; border-radius:6px }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:52px; padding:0 26px; border:0; border-radius:7px; background:#fff; color:#0a0f15; font:700 17px/1 Jakarta,system-ui,sans-serif; letter-spacing:-.2px; cursor:pointer; transition:transform .15s,background .15s }
-.btn:hover { background:#ffe9a8 }
-.btn:active { transform:scale(.97) }
-.btn.glass { background:#ffffff24; color:#fff }
-.btn.glass:hover { background:#ffffff3b }
-.btn svg { width:15px; height:15px; fill:currentColor }
+html { color-scheme:dark; -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--bg); color:#fff; font:500 16px/1.5 Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif; overflow-x:clip }
+h1,h2,h3,p,ol,ul { margin:0; padding:0 }
+ol,ul { list-style:none }
+a { color:inherit }
+button { font:inherit; color:inherit }
+[hidden] { display:none !important }
+:focus-visible { outline:3px solid var(--gold); outline-offset:3px; border-radius:8px }
+main,#guide,footer { max-width:760px; margin:0 auto; padding-inline:max(20px,env(safe-area-inset-left)) }
+.pill,.big { display:inline-flex; align-items:center; justify-content:center; border:0; cursor:pointer; text-decoration:none; background:var(--gold); color:#171102; font-weight:800; -webkit-tap-highlight-color:transparent }
+.pill { min-width:104px; height:44px; padding:0 24px; border-radius:22px; font-size:17px }
+.big { width:100%; min-height:54px; padding:8px 20px; border-radius:15px; font-size:17px; text-align:center }
+.big.grey { background:#262c34; color:#fff }
+.pill:active,.big:active { opacity:.75 }
+.link { min-height:44px; padding:0; border:0; background:none; color:var(--gold); font-weight:700; cursor:pointer; text-align:left }
 
-#start { position:relative; height:calc(100svh - 64px); min-height:560px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between }
-#start picture,#start picture img { position:absolute; inset:0; width:100%; height:100% }
-#start picture img { object-fit:cover; object-position:50% 12%; animation:drift 26s ease-in-out infinite alternate }
-@keyframes drift { from { transform:scale(1) } to { transform:scale(1.07) translate(-1%,-1%) } }
-#start::after { content:""; position:absolute; inset:0; background:linear-gradient(#05090ecc,#05090e00 24%,#05090e00 42%,#05090ed9 76%,#070c12) }
-header,.title { position:relative; z-index:1; padding-inline:max(18px,env(safe-area-inset-left),calc(50vw - 640px)) }
-header { padding-top:calc(16px + env(safe-area-inset-top)) }
-.brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.3px }
-.brand img { width:34px; height:34px; border-radius:9px }
-nav { display:flex; gap:26px; margin-top:12px }
-nav a { padding:10px 0 9px; font-weight:700; font-size:16px; color:#ffffffb5; border-bottom:2px solid transparent }
-nav a:hover,nav a[aria-current] { color:#fff }
-nav a[aria-current] { border-color:#fff }
-.title { padding-bottom:26px }
-.tags { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:14px; font-weight:600 }
-.tags b { padding:3px 10px; border-radius:4px; background:#ffffff2e; font-weight:700 }
-h1 { margin:8px 0 6px; font-size:clamp(52px,9vw,84px); line-height:1; font-weight:800; letter-spacing:-.035em }
-.title p { max-width:34em; font-size:17px; color:#ffffffd9 }
-.act { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px }
-.warn { margin-bottom:14px; padding:13px 16px; border-radius:8px; background:#ffc62f; color:#181102; font-weight:600; max-width:30em }
-.warn[hidden] { display:none }
+/* top */
+.app { display:flex; gap:18px; align-items:center; padding:calc(26px + env(safe-area-inset-top)) 0 22px }
+.app>img { flex:none; width:112px; height:112px; border-radius:26px; box-shadow:0 0 0 1px #ffffff1f }
+h1 { font-size:32px; line-height:1.1; letter-spacing:-.03em; font-weight:800 }
+.app p { color:var(--dim); margin:3px 0 12px }
+.facts { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--line); padding:13px 0; text-align:center }
+.facts li+li { border-left:1px solid var(--line) }
+.facts b { display:block; font-size:18px; line-height:1.3 }
+.facts span { font-size:14px; color:var(--dim) }
+.warn { margin:0 0 20px; padding:14px 16px; border-radius:14px; background:#3a2c08; color:#ffe7a6; font-weight:600 }
+main section { padding-top:30px }
+h2 { font-size:23px; line-height:1.2; letter-spacing:-.02em; font-weight:800 }
+.news { display:flex; flex-direction:column }
+.news .top { display:flex; justify-content:space-between; align-items:center; gap:14px }
+.news .top span { color:var(--dim); font-size:15px }
+.news p { margin-top:8px; color:#dfe3e8 }
+.news.ready { order:-1; margin-top:24px; padding:18px; border-radius:20px; background:var(--box) }
+#body { display:flex; flex-direction:column }
 
-#update { padding:calc(22px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) 24px; background:#ffc62f; color:#181102 }
-#update[hidden] { display:none }
-#update h2 { margin:0; font-size:46px; line-height:1; letter-spacing:-.04em }
-#update p { margin-top:8px; font-weight:600 }
-#update ol { margin:18px 0 0; list-style:none; counter-reset:s }
-#update li { counter-increment:s; position:relative; padding:0 0 12px 40px; font-weight:600 }
-#update li::before { content:counter(s); position:absolute; left:0; top:-1px; width:27px; height:27px; border-radius:7px; display:grid; place-items:center; background:#181102; color:#ffc62f; font-weight:800; font-size:15px }
-#update .btn { width:100%; margin-top:16px; background:#181102; color:#fff }
-#update .small { display:flex; flex-wrap:wrap; gap:0 22px; margin-top:4px }
-#update .small button { min-height:44px; padding:0; border:0; background:none; color:#181102; font:700 15px/1.2 Jakarta,system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
-#update :focus-visible { outline-color:#181102 }
-section { padding:0 max(18px,env(safe-area-inset-left),calc(50vw - 640px)) }
-#setup { position:relative; z-index:2; border-top:1px solid #ffffff21; border-radius:16px 16px 0 0; background:#070c12 }
-.peek { display:flex; align-items:center; justify-content:space-between; height:64px; font-weight:800; font-size:20px; letter-spacing:-.4px }
-.peek i { width:44px; height:44px; display:grid; place-items:center; border-radius:7px; border:1px solid #ffffff2b; background:#ffffff14 }
-.peek svg { width:18px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
-.cols { display:grid; gap:26px; padding:14px 0 56px }
-.film { position:relative; width:min(100%,400px); margin:auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#101820 }
-.film video { display:block; width:100%; height:100%; object-fit:cover }
-.film button { position:absolute; inset:0; margin:auto; width:88px; height:88px; min-height:0; padding:0 0 0 6px; border-radius:50% }
-.film button svg { width:30px; height:30px }
-.film button[hidden] { display:none }
-.note { margin-top:12px; text-align:center; font-size:14px; color:#ffffff9e }
-.steps { list-style:none }
-.steps li { position:relative; padding:20px 0 20px 58px; border-top:1px solid #ffffff1f }
-.steps li:first-child { border-top:0; padding-top:4px }
-.steps li:first-child .n { top:4px }
-.n { position:absolute; left:0; top:20px; width:40px; height:40px; padding:0; border:0; border-radius:9px; background:#ffffff1f; color:#fff; font:800 19px/1 Jakarta,system-ui,sans-serif; cursor:pointer; transition:background .2s,color .2s }
-.n::after { content:""; position:absolute; inset:-3px }
-.on .n { background:#ffc62f; color:#181102 }
-h3 { font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.4px; padding-top:6px }
-.steps p,.steps ul { margin:6px 0 0; color:#ffffffc7; max-width:36em }
-.steps ul { padding-left:20px }
-.steps ul li { all:unset; display:list-item; margin-top:4px }
-.steps strong,.help strong { color:#fff; font-weight:700 }
-.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
-.row .btn { min-height:46px; padding:0 18px; font-size:16px }
+/* pictures to swipe */
+.shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:24px 20px 4px; scroll-padding-left:20px; scrollbar-width:none }
+.shots::-webkit-scrollbar { display:none }
+.shot { flex:none; width:min(66vw,250px); height:430px; scroll-snap-align:start; border-radius:24px; overflow:hidden; background:var(--box); position:relative; padding:20px 18px 0 }
+.shot h3 { font-size:20px; line-height:1.18; letter-spacing:-.02em; font-weight:800; min-height:48px }
+.ph { position:absolute; left:18px; right:18px; top:86px; bottom:-26px; border-radius:26px; border:5px solid #343b45; background:linear-gradient(#24303f,#11171f); overflow:hidden; padding:14px 10px; font-size:12px; line-height:1.3 }
+.ph .t { text-align:center; font-weight:700; margin-bottom:10px; font-size:13px }
+.ez { display:flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 8px; border-radius:7px; border:1px solid #ffc62f99; background:#ffc62f29; color:var(--gold); font-weight:700; white-space:nowrap }
+.ez.lit { box-shadow:0 0 0 4px #ffc62f40 }
+.pitch { position:relative; height:272px; margin-top:10px; border-radius:10px; background:repeating-linear-gradient(#1d6b43 0 34px,#1a613c 34px 68px) }
+.pitch::before { content:""; position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px; border:1.5px solid #ffffff55; border-radius:50% }
+.pitch::after { content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid #ffffff55 }
+.c { position:absolute; z-index:1; width:33px; height:43px; margin:-21px -16px; display:grid; place-items:center; font-weight:800; font-size:14px; color:#2f2104; background:linear-gradient(140deg,#fff0b8,#dba92f); clip-path:polygon(50% 0,100% 8%,100% 84%,50% 100%,0 84%,0 8%) }
+.c.s { background:linear-gradient(140deg,#f8fafb,#9cabb8) }
+.c.k { background:#0d1117; color:var(--gold) }
+.pack { position:relative; width:104px; height:142px; margin:4px auto 16px; border-radius:8px; background:linear-gradient(145deg,#ffe3ae,#d18f3f 55%,#8c5420); display:grid; place-items:center; font-weight:800; font-size:22px; color:#4a2806 }
+.pack::before,.pack::after { content:""; position:absolute; left:0; right:0; height:9px; background:repeating-linear-gradient(90deg,#8c5420 0 4px,#e7b56c 4px 8px) }
+.pack::before { top:0 } .pack::after { bottom:0 }
+.pack b { position:absolute; right:-16px; top:-8px; padding:4px 10px; border-radius:20px; background:var(--gold); color:#171102; font-size:16px; z-index:1 }
+.two { display:grid; grid-template-columns:1fr 1.25fr; gap:6px }
+.ea { height:32px; border-radius:7px; background:#e8ecff; color:#111; display:grid; place-items:center; font-weight:700 }
+.man { display:flex; align-items:center; gap:9px; padding:7px; margin-top:6px; border-radius:8px; background:#ffffff14; font-weight:600 }
+.man .c { position:static; margin:0; width:27px; height:35px; font-size:12px; flex:none }
+.sec { display:flex; flex-direction:column; gap:6px; margin-bottom:14px }
+.sec>span { color:#c1c9d2; font-weight:600 }
+.val { display:flex; justify-content:space-between; align-items:center; height:38px; margin-bottom:8px; padding:0 11px; border-radius:7px; background:#ffffff14; font-weight:600 }
+.val b { font-size:15px }
+.sample { margin-top:8px; font-size:14px; color:var(--dim) }
 
-#hilfe { background:#0d151e; padding-block:44px 48px }
-h2 { font-size:34px; line-height:1.1; font-weight:800; letter-spacing:-.03em; margin-bottom:14px }
-details { border-top:1px solid #ffffff1f }
-summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:60px; font-weight:700; font-size:18px; cursor:pointer; list-style:none }
+/* text parts */
+.points li { padding:14px 0; border-bottom:1px solid var(--line); color:var(--dim) }
+.points b { display:block; color:#fff; font-size:17px }
+details { border-bottom:1px solid var(--line) }
+summary { display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:54px; font-weight:700; cursor:pointer; list-style:none }
 summary::-webkit-details-marker { display:none }
-summary::after { content:""; flex:none; width:9px; height:9px; margin-right:5px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-3px,-3px); transition:transform .2s }
-details[open] summary::after { transform:rotate(225deg) translate(-3px,-3px) }
-.help { padding:0 0 20px; color:#ffffffc7; max-width:44em }
-footer { padding:26px max(18px,calc(50vw - 640px)) calc(30px + env(safe-area-inset-bottom)); font-size:14px; color:#ffffff9e }
-footer a { display:inline-block; padding:10px 0; margin-right:24px; font-weight:700; color:#fff }
+summary::after { content:""; flex:none; width:9px; height:9px; margin-right:4px; border:solid var(--dim); border-width:0 2px 2px 0; transform:rotate(45deg) }
+details[open] summary::after { transform:rotate(225deg) }
+details p { padding-bottom:16px; color:#cfd5dc }
+footer { margin-top:34px; padding-block:22px calc(30px + env(safe-area-inset-bottom)); color:var(--dim); font-size:14px }
+footer a { display:inline-block; padding:12px 18px 12px 0 }
 
-@media (max-width:859px) {
-  #start picture { bottom:22%; height:auto }
-  #start::after { background:linear-gradient(#05090ef2,#05090eb0 15%,#05090e00 27%,#05090e00 34%,#070c12e6 62%,#070c12 78%) }
-  .title { padding-bottom:22px }
-  .act { gap:8px; margin-top:16px }
-  .act .btn { flex:1 1 auto; padding:0 14px; font-size:16px; white-space:nowrap }
-}
-@media (min-width:860px) {
-  #start picture img { object-position:60% 40% }
-  #start::after { background:linear-gradient(90deg,#05090ee0,#05090e80 34%,#05090e00 62%),linear-gradient(#05090ea8,#05090e00 22%,#05090e00 70%,#070c12) }
-  header { display:flex; align-items:center; gap:46px }
-  nav { margin:0 }
-  .title { padding-bottom:44px }
-  .cols { grid-template-columns:380px minmax(0,1fr); gap:72px; align-items:start; padding:26px 0 80px }
-  .film { width:100% }
-  .side { position:sticky; top:24px }
-  .steps li { padding-block:26px }
-}
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } #start picture img { animation:none } }
+/* guide */
+#guide { min-height:100svh; display:flex; flex-direction:column; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
+.bar { display:flex; align-items:center; justify-content:space-between; padding-top:calc(8px + env(safe-area-inset-top)); color:var(--dim); font-weight:600; font-size:15px }
+.bar button { width:44px; height:44px; border:0; background:none; color:#fff; font-size:28px; line-height:1; cursor:pointer; margin-right:-12px }
+.track { display:flex; gap:5px }
+.track i { flex:1; height:4px; border-radius:4px; background:#ffffff26 }
+.track i.on { background:var(--gold) }
+#guide h2 { margin-top:14px; font-size:28px }
+#guide h2:focus { outline:0 }
+.say { margin-top:5px; color:#cfd5dc }
+.pics { flex:1; display:flex; flex-direction:column; gap:10px; margin:12px 0; max-width:440px; width:100% }
+.pics li>p { display:flex; align-items:center; gap:9px; margin-bottom:6px; font-weight:700 }
+.pics li>p i { flex:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:#171102; display:grid; place-items:center; font:800 14px/1 Jakarta,system-ui,sans-serif }
+/* a cut-out of the iPhone screen */
+.cut { position:relative; height:68px; overflow:hidden; border-radius:14px; background:#e9ebef; color:#0c0f13; font:500 16px/1.25 -apple-system,system-ui,"Segoe UI",sans-serif }
+.cut.tall { height:270px; background:#fff }
+.url { position:absolute; left:14px; right:14px; top:10px; height:48px; border-radius:15px; background:#fff; box-shadow:0 1px 5px #0002; display:flex; align-items:center; justify-content:space-between; padding:0 15px }
+.url svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.list { position:absolute; left:14px; right:14px; top:-41px; border-radius:15px; background:#fff }
+.list div { display:flex; align-items:center; gap:12px; height:50px; padding:0 15px; border-bottom:1px solid #e3e6ea }
+.list div:last-child { border:0 }
+.ic { flex:none; width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:#1a2027; color:#fff; font-weight:700; font-size:12px }
+.ic.g { background:#8b929b }
+.sw { margin-left:auto; width:50px; height:30px; border-radius:20px; background:#34c759; position:relative }
+.sw::after { content:""; position:absolute; right:2px; top:2px; width:26px; height:26px; border-radius:50%; background:#fff }
+.blue { position:absolute; left:14px; right:14px; top:12px; height:44px; border-radius:13px; background:#0a7aff; color:#fff; display:grid; place-items:center; font-weight:700 }
+.pair { position:absolute; inset:12px 14px; display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.pair b { border-radius:13px; display:grid; place-items:center; background:#d5dae1 }
+.pair b+b { background:#0a7aff; color:#fff }
+/* where to tap */
+.tap::after { content:""; position:absolute; z-index:3; box-sizing:border-box; inset:var(--in); width:var(--w,auto); height:var(--h,auto); border-radius:var(--r,18px); border:4px solid #ff3b30; box-shadow:0 0 0 4px #ff3b3033; pointer-events:none; animation:tap 1.4s ease-in-out infinite }
+@keyframes tap { 50% { box-shadow:0 0 0 8px #ff3b3026 } }
+.store { padding:22px 18px; display:flex; gap:16px }
+.store .ic { width:92px; height:92px; border-radius:21px; font-size:30px }
+.store b { display:block; font-size:21px } .store small { font-size:14px; color:#69717b }
+.store em { display:grid; place-items:center; width:78px; height:32px; margin-top:13px; border-radius:20px; background:#0a7aff; color:#fff; font-style:normal; font-weight:700 }
+.store~div { position:absolute; top:142px; width:44%; height:190px; border-radius:16px; background:#e8ebf0 }
+.ok { flex:1; display:grid; place-content:center; justify-items:center; text-align:center; gap:14px; padding:30px 0 }
+.ok svg { width:92px; height:92px }
+.mid { text-align:center }
+.acts { display:grid; gap:6px; max-width:440px; width:100% }
+@media (min-width:700px) { .shot { width:250px } .shots { margin:0; padding-inline:0; scroll-padding-left:0 } }
+@media (max-width:350px) { .app>img { width:92px; height:92px; border-radius:21px } h1 { font-size:28px } }
+@media (prefers-reduced-motion:reduce) { .tap::after { animation:none } }
 </style>
 </head>
 <body>
-<aside id="update" aria-labelledby="ut" hidden>
-  <h2 id="ut">New Update</h2>
-  <p>EasyFC <span id="newest"></span> ist da. Neu: Sind alle Karten weggeräumt, springt EasyFC von selbst zurück zu deinen Packs.</p>
-  <a class="btn" id="install" href="EasyFC.user.js">Install</a>
-  <ol>
-    <li>Tippe auf Install. Es öffnet sich eine Seite voller Code, das ist richtig so.</li>
-    <li>Tippe in der Adressleiste auf das kleine Symbol und dann auf Userscripts.</li>
-    <li>Tippe oben auf „Tap to re-install“ und bestätige unten mit „Install“.</li>
-    <li>Geh hierher zurück. Dieser Hinweis ist dann weg.</li>
-  </ol>
-  <div class="small"><button type="button" id="done">Schon installiert</button><button type="button" id="first">Zum ersten Mal hier?</button></div>
-</aside>
-<div id="start">
-  <picture><source media="(min-width:860px)" srcset="quer.webp"><img src="hoch.webp" alt="Fußballfeld mit einem Team aus Spielerkarten" fetchpriority="high"></picture>
-  <header>
-    <div class="brand"><img src="logo.svg" alt="">EasyFC</div>
-    <nav aria-label="Seite"><a href="#start" aria-current="true">Start</a><a href="#setup">Einrichten</a><a href="#hilfe">Hilfe</a></nav>
-  </header>
-  <div class="title">
-    <p class="warn" id="browser" hidden>Öffne diese Seite bitte in Safari. Nur dort läuft EasyFC auf dem iPhone.</p>
-    <p class="warn" id="alone" hidden>So läuft EasyFC nicht. Lösche das Symbol, öffne die Seite in Safari und lege es neu an. Schalte dabei „Als Web-App öffnen“ aus.</p>
-    <div class="tags"><b>iPhone</b><span>Safari</span><span>Kostenlos</span></div>
-    <h1>EasyFC</h1>
-    <p>SBCs mit einem Tipp ausfüllen. Packs ohne Animation öffnen.</p>
-    <div class="act">
-      <a class="btn" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg>Web App starten</a>
-      <a class="btn glass" href="#setup" id="watch">Video ansehen</a>
+<main id="home">
+  <div class="app">
+    <img src="logo.svg" alt="">
+    <div>
+      <h1>EasyFC</h1>
+      <p>SBC helper for FC 27</p>
+      <button class="pill" id="main" type="button">Get</button>
     </div>
   </div>
+  <p class="warn" id="browser" hidden>Please open this page in Safari. EasyFC does not work in this browser.</p>
+  <p class="warn" id="alone" hidden>This icon does not work. Delete it. Open this page in Safari and add it again, but turn off “Open as Web App”.</p>
+  <ul class="facts"><li><b>Free</b><span>Price</span></li><li><b>iPhone</b><span>Works on</span></li><li><b id="number"></b><span>Version</span></li></ul>
+  <div id="body">
+    <div class="shots" id="shots" tabindex="0" role="group" aria-label="Pictures of EasyFC"></div>
+    <section class="news" id="news">
+      <div class="top"><div><h2 id="news-title">What’s new</h2><span id="news-sub"></span></div></div>
+      <p>EasyFC is now in English. After you clear your last card, it takes you back to your packs.</p>
+      <button class="link" id="have" type="button">Already have EasyFC? Get the update</button>
+    </section>
+    <section>
+      <h2>Good to know</h2>
+      <ul class="points">
+        <li><b>You stay in control</b>EasyFC never buys, sells or submits for you. You tap those buttons yourself.</li>
+        <li><b>Your data stays on your iPhone</b>You log in on EA’s own page. EasyFC does not read your password.</li>
+        <li><b>Not made by EA</b>EA does not allow tools like this. There is a risk for your account.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Help</h2>
+      <details><summary>I can’t see the Auto Complete button</summary><p>Open an SBC first. Still no button? Do step 4 again, then reload the page.</p><p><button class="link" type="button" data-go="get-4">Show me step 4</button></p></details>
+      <details><summary>Loading takes very long</summary><p>The first time, EasyFC loads your whole club. This takes about 20 seconds, or longer for a big club. After that it is much faster.</p></details>
+      <details><summary>How do I open packs faster?</summary><p>Go to My Packs. The number on a pack shows how many you have. Tap Quick Open to open one without the animation. Clear your cards, then EasyFC takes you back to your packs.</p></details>
+      <details><summary>What do the other buttons do?</summary><p><strong>Send to Club</strong> moves all new cards to your club. Duplicates stay.</p><p><strong>Send to SBC Storage</strong> moves duplicates that you cannot sell.</p><p><strong>Set to Cheapest</strong> fills in the lowest price on the market. You list the card yourself.</p></details>
+      <details><summary>Everything is too small</summary><p>Open an SBC, then tap Auto Complete and More options. At the bottom, turn off Compact view.</p></details>
+      <details><summary>Add EasyFC to my Home Screen</summary><p>On this page, tap the Share button in Safari, then “Add to Home Screen”. If you see “Open as Web App”, turn it off. If it is on, EasyFC does not work.</p></details>
+    </section>
+  </div>
+</main>
+
+<div id="guide" hidden>
+  <div class="bar"><span id="count"></span><button type="button" id="close" aria-label="Close">×</button></div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <h2 id="head" tabindex="-1"></h2>
+  <p class="say" id="say"></p>
+  <ol class="pics" id="pics"></ol>
+  <div class="acts" id="acts"></div>
 </div>
 
-<section id="setup" aria-labelledby="st">
-  <a class="peek" href="#setup"><span id="st">Einrichten in 4 Schritten</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></i></a>
-  <div class="cols">
-    <div class="side">
-      <div class="film">
-        <video id="film" src="anleitung.mp4" poster="poster.jpg" playsinline muted preload="metadata" aria-label="Erklärvideo ohne Ton: EasyFC auf dem iPhone einrichten"></video>
-        <button class="btn" id="play" aria-label="Video abspielen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg></button>
-      </div>
-      <p class="note">Etwa eine Minute, ohne Ton. Je nach iOS sieht es etwas anders aus.</p>
-    </div>
-    <ol class="steps" id="steps">
-      <li><button class="n" aria-label="Schritt 1 im Video zeigen">1</button><h3>Userscripts laden</h3>
-        <p>Eine kostenlose App. Öffne sie nach dem Laden einmal und komm dann hierher zurück.</p>
-        <div class="row"><a class="btn" href="https://apps.apple.com/app/id1463298887">Im App Store öffnen</a></div></li>
-      <li><button class="n" aria-label="Schritt 2 im Video zeigen">2</button><h3>In Safari einschalten</h3>
-        <ul><li>Tippe links in der Adressleiste auf das kleine Symbol oder „AA“.</li><li>Wähle <strong>Erweiterungen verwalten</strong> und schalte <strong>Userscripts</strong> ein.</li></ul></li>
-      <li><button class="n" aria-label="Schritt 3 im Video zeigen">3</button><h3>EasyFC installieren</h3>
-        <ul><li>Es öffnet sich eine Seite voller Code. Das ist richtig so.</li><li>Tippe wieder auf das Symbol, dann auf <strong>Userscripts</strong> und <strong>Immer erlauben</strong>.</li><li>Bestätige mit <strong>Install</strong>.</li></ul>
-        <div class="row"><a class="btn" href="EasyFC.user.js">EasyFC installieren</a></div></li>
-      <li><button class="n" aria-label="Schritt 4 im Video zeigen">4</button><h3>Web App starten</h3>
-        <ul><li>Melde dich bei EA an.</li><li>Nur beim ersten Mal: Symbol, <strong>Userscripts</strong>, <strong>Immer erlauben</strong>, dann die Seite neu laden.</li><li>Öffne eine SBC und tippe auf <strong>Auto Complete</strong>.</li></ul>
-        <div class="row"><a class="btn" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/">Web App starten</a></div></li>
-      <li><button class="n" aria-label="Home-Bildschirm im Video zeigen">+</button><h3>Auf den Home-Bildschirm</h3>
-        <p>Tippe auf dieser Seite auf <strong>Teilen</strong> und dann auf <strong>Zum Home-Bildschirm</strong>. Steht dort „Als Web-App öffnen“, schalte es aus, sonst läuft EasyFC nicht.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="hilfe">
-  <h2>Hilfe</h2>
-  <details><summary>Der Knopf „Auto Complete“ fehlt</summary><p class="help">Er erscheint erst, wenn eine SBC offen ist. Tippe sonst auf das Symbol in der Adressleiste und auf <strong>Userscripts</strong>: Dort muss EasyFC stehen und eingeschaltet sein. Lade die Seite danach neu.</p></details>
-  <details><summary>Es lädt sehr lange</summary><p class="help">Beim ersten Mal liest EasyFC deinen ganzen Verein. Das dauert etwa 20 Sekunden, bei großen Vereinen länger. Danach geht es viel schneller.</p></details>
-  <details><summary>Packs schneller öffnen</summary><p class="help">Unter <strong>My Packs</strong> liegen gleiche Packs auf einem Stapel, die Zahl am Bild zeigt, wie viele es sind. <strong>Quick Open</strong> öffnet ein Pack ohne Animation, <strong>Open</strong> mit. Räum die Karten danach weg, erst dann lässt EA dich das nächste öffnen. Liegen noch welche da, bringt dich Quick Open direkt hin. Ist die letzte Karte weg, geht es von selbst zurück zu deinen Packs.</p></details>
-  <details><summary>Karten wegräumen und verkaufen</summary><p class="help"><strong>Send to Club</strong> schickt unter Unassigned alle Karten in deinen Verein, Duplikate bleiben liegen. <strong>Send to SBC Storage</strong> räumt die Duplikate weg, die du nicht verkaufen kannst. <strong>Set to Cheapest</strong> steht unter „List for Transfer“ und setzt den Preis auf das günstigste Angebot am Markt. Auf den Markt stellst du die Karte selbst.</p></details>
-  <details><summary>Alles ist zu klein</summary><p class="help">Öffne in einer SBC <strong>Auto Complete</strong> und dann <strong>Mehr Optionen</strong>. Ganz unten kannst du die kompakte Ansicht ausschalten.</p></details>
-  <details><summary>Neue Version installieren</summary><p class="help">Gibt es ein Update, steht es ganz oben auf dieser Seite, mit allen Schritten. Hast du es installiert, verschwindet der Hinweis. Lade danach die Web App neu.</p></details>
-  <details><summary>Ist das sicher?</summary><p class="help">Dein Passwort gibst du nur bei EA ein, EasyFC liest es nicht. Deine Vereinsdaten bleiben auf deinem iPhone. EA erlaubt solche Zusätze aber nicht offiziell, ein Risiko für den Account bleibt.</p></details>
-</section>
-<footer>Kaufen und Submit machst du immer selbst. EasyFC gehört nicht zu EA. Marken gehören ihren Inhabern.<br><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/jarogoated/easyfc">Code auf GitHub</a></footer>
+<footer id="foot">EasyFC is a private project and does not belong to EA. All brands belong to their owners.<br><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a><a href="https://github.com/jarogoated/easyfc">Code on GitHub</a></footer>
 
 <script>
 {
-  const $ = id => document.getElementById(id), film = $('film'), play = $('play');
-  const marks = [3.2, 12.05, 21.05, 33.5, 50.95], steps = [...$('steps').children];
-  const show = t => { const now = marks.findLastIndex(m => t >= m - .05); steps.forEach((s, i) => s.classList.toggle('on', i === now)); };
-  const run = () => film.play().catch(() => {});
-  play.onclick = run;
-  film.onclick = () => { if (!film.controls) run(); };
-  film.onplay = () => { play.hidden = true; film.controls = true; };
-  film.onended = () => { film.controls = false; play.hidden = false; };
-  film.ontimeupdate = () => show(film.currentTime);
-  steps.forEach((s, i) => { s.querySelector('.n').onclick = () => {
-    film.currentTime = marks[i] + .02;
-    show(marks[i]);
-    if (innerWidth < 860) film.scrollIntoView({block: 'center'});
-    run();
-  }; });
-  $('watch').onclick = run;
-  // Update note: EasyFC itself reports its version on this page. Without a report the browser's own note counts.
-  const root = document.documentElement, newest = root.dataset.version, phone = /iPhone|iPod/.test(navigator.userAgent);
-  const memory = {get: () => { try { return localStorage.getItem('easyfc'); } catch { return null; } }, set: v => { try { localStorage.setItem('easyfc', v); } catch {} }};
+  const $ = id => document.getElementById(id), root = document.documentElement, newest = root.dataset.version;
+  const agent = navigator.userAgent, phone = /iPhone|iPod/.test(agent), other = phone && /CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(agent);
+  const EA = 'https://www.ea.com/ea-sports-fc/ultimate-team/web-app/';
+
+  // Pictures to swipe. All cards are made up.
+  const spots = [[50,9,87,'k'],[17,25,85],[50,30,86],[83,25,73,'s'],[33,49,81],[67,49,84],[11,71,82],[37,75,74,'s'],[63,75,83],[89,71,80],[50,92,84]];
+  const man = (r, name, k = '') => `<div class="man"><span class="c ${k}">${r}</span>${name}</div>`;
+  $('shots').innerHTML = [
+    ['Fill an SBC in one tap', `<div class="ez lit">Auto Complete</div><div class="pitch">${spots.map(([x, y, r, k = '']) => `<span class="c ${k}" style="left:${x}%;top:${y}%">${r}</span>`).join('')}</div>`],
+    ['Open packs without waiting', `<div class="t">My Packs</div><div class="pack">EZ<b>×5</b></div><div class="two"><span class="ea">Open</span><span class="ez lit">Quick Open</span></div>`],
+    ['Clear your cards in one tap', `<div class="sec"><span>Items</span><div class="ez lit">Send to Club (2)</div>${man(86, 'Player one')}${man(85, 'Player two')}</div><div class="sec"><span>Duplicates</span><div class="ez lit">Send to SBC Storage (1)</div>${man(74, 'Player three', 's')}</div>`],
+    ['Find the lowest price', `<div class="t">List for Transfer</div>${man(84, 'Player four')}<div style="height:14px"></div><div class="val">Start Price<b>850</b></div><div class="val">Buy Now<b>900</b></div><div class="ez lit">Set to Cheapest</div>`]
+  ].map(([title, inner]) => `<div class="shot"><h3>${title}</h3><div class="ph" aria-hidden="true">${inner}</div></div>`).join('');
+
+  // Cut-outs of the iPhone screen, with a red ring where to tap.
+  const us = '<span class="ic">&lt;/&gt;</span>';
+  const cut = (ring, inner, kind = '') => `<div class="cut tap ${kind}" style="--in:${ring}" aria-hidden="true">${inner}</div>`;
+  const icon = site => ['Tap this icon at the bottom', cut('9px auto 9px 11px;--w:56px', `<div class="url"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="3"/><path d="M4 19h16M4 22.500h9"/></svg><span>${site}</span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg></div>`)];
+  const choose = ['Tap Userscripts', cut('8px', `<div class="list"><div></div><div>${us}Userscripts</div><div></div></div>`)];
+  const store = cut('75px auto auto 120px;--w:92px;--h:46px;--r:24px', `<div class="store"><span class="ic">&lt;/&gt;</span><div><b>Userscripts</b><small>Safari extension</small><em>Get</em></div></div><div style="left:18px"></div><div style="right:18px"></div>`, 'tall');
+  const web = ['Open the Web App', EA], pages = {
+    'get-1': {title: 'Get the Userscripts app', say: 'It is free. EasyFC needs it to run. Open the app once, then come back here.', pics: [['', store]], main: ['Open App Store', 'https://apps.apple.com/app/id1463298887'], next: 'I have it'},
+    'get-2': {title: 'Turn it on', say: 'Do this here in Safari, on this page.', pics: [icon('jarogoated.github.io'),
+      ['Tap Manage Extensions', cut('8px', '<div class="list"><div></div><div><span class="ic g">+</span>Manage Extensions</div><div></div></div>')],
+      ['Turn on Userscripts, then tap Done', cut('10px 20px 10px auto;--w:68px;--r:26px', `<div class="list"><div></div><div>${us}Userscripts<span class="sw"></span></div><div></div></div>`)]], next: 'It is on'},
+    'get-3': {title: 'Install EasyFC', say: 'A page full of code opens. That is right.', pics: [icon('jarogoated.github.io'), choose,
+      ['Tap Install', cut('7px 8px 7px calc(50% - 1px)', '<div class="pair"><b>Cancel</b><b>Install</b></div>')]], note: 'If asked, tap Always Allow. Then come back.', main: ['Open install page', 'EasyFC.user.js'], next: 'I installed it'},
+    'get-4': {title: 'Open the Web App', say: 'Log in to EA. Then, only the first time:', pics: [icon('ea.com'), choose,
+      ['Tap Always Allow', cut('7px 8px', '<span class="blue">Always Allow</span>')]], note: 'Reload the page. Open an SBC and tap Auto Complete.', main: web},
+    'update': {title: 'Update EasyFC', say: 'A page full of code opens. That is right.', pics: [icon('jarogoated.github.io'), choose,
+      ['Tap this bar, then tap Install', cut('7px 8px', '<span class="blue">Userscript Installed: Tap to re-install</span>')]], note: 'Then come back here.', main: ['Open update page', 'EasyFC.user.js'], next: 'I did it'},
+    'done': {title: 'You are up to date', say: '', ok: 'Is the Web App still open? Reload it once.', main: web}
+  };
+
+  const memory = {get: () => { try { return localStorage.getItem('easyfc-version'); } catch { return null; } }, set: v => { try { localStorage.setItem('easyfc-version', v); } catch {} }};
   const older = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number), i = y.findIndex((n, k) => n !== (x[k] || 0)); return i >= 0 && (x[i] || 0) < y[i]; };
+  const have = () => root.dataset.easyfc || memory.get();
+  const here = () => location.hash.slice(1);
+  let mode = 'get';
+
+  // The top button works like in the App Store: Get, Update or Open.
   const check = () => {
     if (root.dataset.easyfc) memory.set(root.dataset.easyfc);
-    const have = root.dataset.easyfc || memory.get();
-    $('update').hidden = !phone || navigator.standalone === true || !$('browser').hidden || !!have && !older(have, newest);
+    const v = have();
+    mode = !v ? 'get' : older(v, newest) ? 'update' : 'open';
+    $('main').textContent = {get: 'Get', update: 'Update', open: 'Open'}[mode];
+    $('news').classList.toggle('ready', mode === 'update');
+    $('news-title').textContent = mode === 'update' ? 'Update ready' : 'What’s new';
+    $('news-sub').textContent = mode === 'update' ? 'You have ' + v + '. New: ' + newest : 'Version ' + newest;
+    $('have').hidden = mode !== 'get';
+    // Back from the install page: go on by itself.
+    if (root.dataset.easyfc && mode === 'open' && (here() === 'get-3' || here() === 'update')) location.replace(here() === 'update' ? '#done' : '#get-4');
   };
-  $('newest').textContent = newest;
-  $('done').onclick = () => { memory.set(newest); delete root.dataset.easyfc; check(); };
-  $('first').onclick = () => { memory.set(newest); delete root.dataset.easyfc; check(); $('setup').scrollIntoView(); };
+  const show = () => {
+    const id = here(), page = pages[id], step = /^get-(\d)$/.exec(id)?.[1];
+    $('home').hidden = $('foot').hidden = !!page;
+    $('guide').hidden = !page;
+    if (!page) return;
+    $('count').textContent = step ? 'Step ' + step + ' of 4' : 'Version ' + newest;
+    $('track').innerHTML = step ? [1, 2, 3, 4].map(n => `<i class="${n <= step ? 'on' : ''}"></i>`).join('') : '';
+    $('head').textContent = page.title;
+    $('say').textContent = page.say;
+    $('pics').innerHTML = page.ok ? `<li class="ok"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46" fill="#34c759"/><path d="M27 48l13 13 26-29" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>${page.ok}</li>` :
+      page.pics.map(([text, pic], i) => `<li>${text ? `<p><i>${i + 1}</i>${text}</p>` : ''}${pic}</li>`).join('') + (page.note ? `<li class="say">${page.note}</li>` : '');
+    $('acts').replaceChildren();
+    if (page.main) { const a = document.createElement('a'); a.className = 'big'; a.textContent = page.main[0]; a.href = page.main[1]; $('acts').append(a); }
+    if (page.next) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = id === 'get-1' ? 'big grey' : page.main ? 'link mid' : 'big'; b.textContent = page.next;
+      b.onclick = () => { if (id === 'get-3' || id === 'update') { memory.set(newest); delete root.dataset.easyfc; check(); } location.hash = id === 'update' ? 'done' : 'get-' + (+step + 1); };
+      $('acts').append(b);
+    }
+    scrollTo(0, 0);
+    $('head').focus({preventScroll: true});
+  };
+  $('number').textContent = newest;
+  $('main').onclick = () => { if (mode === 'open') location.href = EA; else location.hash = mode === 'get' ? 'get-1' : 'update'; };
+  $('have').onclick = () => { location.hash = 'update'; };
+  $('close').onclick = () => { history.pushState(null, '', location.pathname); show(); };
+  document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { location.hash = b.dataset.go; }; });
+  $('browser').hidden = !other;
+  $('alone').hidden = navigator.standalone !== true;
+  if (!phone) { $('browser').hidden = false; $('browser').textContent = 'EasyFC is for iPhone. Open this page in Safari on your iPhone.'; }
   document.addEventListener('easyfc', check);
+  window.addEventListener('hashchange', () => { check(); show(); });
+  window.addEventListener('popstate', show);
   // Coming back from the installation, the page has to load anew so that the new version can report.
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
-  const agent = navigator.userAgent;
-  $('alone').hidden = navigator.standalone !== true;
-  $('browser').hidden = !/iPhone/.test(agent) || !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(agent);
   check();
+  show();
 }
 </script>
 </body>
